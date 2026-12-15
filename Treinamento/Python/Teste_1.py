@@ -2,8 +2,10 @@
 RED = '\033[1;31m'
 RESET = '\033[0m'
 
-listaDeNomes = []
-listaDeIdades = []
+usuario = {
+    'nome': '',
+    'idade': ''
+}
 
 def Main():
     while True:
@@ -28,17 +30,14 @@ def Main():
                 print('-' * 23)
                 nome = input('Digite seu Nome: ')
                 print(f'Seu Nome é:{nome}')
-                listaDeNomes.append(nome)
+                usuario['nome'] = nome
             case 2:
                 print('-' * 23)
                 idade = input('Digite sua Idade: ')
                 print(f'Sua Idade é: {idade}')
-                listaDeIdades.append(idade)
+                usuario['idade'] = idade
             case 3:
-                print('-' * 25)
-                for nome in listaDeNomes:
-                    for idade in listaDeIdades:
-                        print(f'{nome} - {idade}')
+                print(f"{usuario['nome']} tem {usuario['idade']}")
                 
 if __name__ == '__main__':
     Main()
