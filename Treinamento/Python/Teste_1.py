@@ -4,43 +4,35 @@ RESET = '\033[0m'
 
 usuarios = []
 
-def Main():
-    while True:
-        print('=' * 20)
-        print(f'{RED}1{RESET} - Nome')
-        print(f'{RED}2{RESET} - Idade')
-        print(f'{RED}3{RESET} - Ver Dados')
-        print(f'{RED}0{RESET} - Sair')
-        print('=' * 20)
-        
-        try:
-            opts = int(input(f'Selecione{RED}:{RESET} '))
-        except ValueError:
-            print('❗ Opção inválida...')
-            continue
-        
-        match opts:
-            case 0:
-                print('Saindo...')
-                break
-            case 1:
-                print('-' * 23)
-                nome = input('Digite seu Nome: ')
-                print(f'Seu Nome é:{nome}')
-                usuario = {
-                    "nome": nome,
-                    "idade": ""
-                }
-                usuarios.append(usuario)
-            case 2:
-                print('-' * 23)
-                idade = input('Digite sua Idade: ')
-                print(f'Sua Idade é: {idade}')
-                if usuarios:
-                    usuarios[-1]['idade'] = idade
-            case 3:
-                for usuario in usuarios:
-                    print(f"Nome: {usuario['nome']}, Idade: {usuario['idade']}")
-                
-if __name__ == '__main__':
-    Main()
+usuario = {
+    "nome": "",
+    "idade": 0,
+}
+
+usuario['nome'] = 'Ronaldo'
+usuario['idade'] = 22
+usuarios.append(usuario.copy())
+usuario['nome'] = 'Cristofer'
+usuario['idade'] = 21
+usuarios.append(usuario.copy())
+usuario['nome'] = 'Vandisk'
+usuario['idade'] = 25
+usuarios.append(usuario.copy())
+usuario['nome'] = 'Delight'
+usuario['idade'] = 27
+usuarios.append(usuario.copy())
+usuario['nome'] = 'Costacurta'
+usuario['idade'] = 0
+usuarios.append(usuario.copy())
+usuario['nome'] = 'Wirvin'
+usuarios.append(usuario.copy())
+usuario['nome'] = 'Rui Costa'
+usuarios.append(usuario.copy())
+usuario['nome'] = 'Figo'
+usuarios.append(usuario.copy())
+
+print("1:", usuario)
+
+print("Nome\tIdade")
+for usuario in usuarios:
+    print(f"{usuario['nome']}\t{usuario['idade']}")
