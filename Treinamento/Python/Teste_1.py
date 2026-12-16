@@ -31,8 +31,14 @@ usuarios.append(usuario.copy())
 usuario['nome'] = 'Figo'
 usuarios.append(usuario.copy())
 
-print("1:", usuario)
+# Alinhamentos da Tabela
+# < Esquerda
+# ^ Centro
+# > Direita
 
-print("Nome\tIdade")
-for usuario in usuarios:
-    print(f"{usuario['nome']}\t{usuario['idade']}")
+print('+', '-' * 3, '+', '-' * 10, '+', '-' * 5, '+')
+print(f"| {'ID':^3} | {'NOME':^10} | {'IDADE':^3} |")
+print('+', '-' * 3, '+', '-' * 10, '+', '-' * 5, '+')
+for i, usuario in enumerate(usuarios, start=1):
+    print(f"| {i:<3} | {usuario['nome']:<10} | {usuario['idade']:<5} |")
+print('+', '-' * 3, '+', '-' * 10, '+', '-' * 5, '+')
