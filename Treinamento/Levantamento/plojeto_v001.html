@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explicação</title>
+
+    <style>
+        fieldset{
+            display: flex;
+            flex-direction: column;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <h2>Moradores</h2>
+        <p>
+            Moradores podem ser: <br>
+            Proprietários, dono do Terreno(Bloco + Número do Lote + Terreno possui casa? Número da Casa) <br>
+            Inquilínos, pessoa que aluga a casa de um Proprietário <br>
+            Parentesco, pessoas que moram junto com o Proprietário ou com os Inquilínos na mesma casa <br>
+            <br>
+
+            <b>Requisítos</b>
+            <li>Proprietário pode ter Vários terrenos, podendo ter ou não no máximo 1 casa em cada terreno</li>
+            <li>Qual quer Morador pode ter ou não de 0 á N veículos</li>
+            <li>Número de casa pode se repetir desde que não seja na mesma Rua</li>
+            <li>Ruas tem nomes único e não se repetem</li>
+            <li>Pode se existir vários Blocos <b>A</b> desde que, o número dos Lotes não se repitam, por exemplo(A-1, A-2, A33..... B-1, B-2, B-33...)</li>
+        </p>
+        <ul>
+            <b>Ações pelo App do Morador</b>
+            <li>Header: Menu Tolgle - Space Betwewm - 🔔 notificações </li>
+            <li>Enviar para o visitante que irá receber um link com um formulário para prenchimento de liberação prévia(obs, pode ser o google forms), quando finalizado será enviado para portaria, chega uma notificação no sininho da portaria</li>
+            <li>Solicitar para Portaria liberação de Entrega(Pizzaria, Lancheria, Frete), chega uma notificação no sininho da portaria</li>
+            <li>Solicitar para o Síndico Reserva no Salão chega uma notificação no sininho do Síndico</li>
+            <li>Solicitar para o Síndico Liberação de Visitante Frequente ou Serviços chega uma notificação no sininho do Síndico</li>
+            <li>🔔 Sininho Minhas Encomendas</li>
+        </ul>
+    </div>
+
+    <h4>Formulário de Liberação Prévia</h4>
+    <p>obs apenas condutores</p>
+    <form>
+        <fieldset>
+            <legend>Dados Pessoais</legend>
+            <label>Nome Completo</label>
+            <label>Tipo de Documento(CPF ou RG ou CNH)</label>
+            <label>Número do Documento</label>
+        </fieldset>
+        <label>Possui Veículo?</label>
+        <fieldset>
+            <legend>Carro</legend>
+            <label>Modelo</label>
+            <label>Cor</label>
+            <label>Tipo da Placa(Mercosul ou Antiga)</label>
+            <label>Número da Placa</label>
+        </fieldset>
+    </form>
+
+    <h4>Formulário da Reserva do Salão</h4>
+    <form>
+        <fieldset>
+            <legend>Dados</legend>
+            <label>Nome Completo</label>
+            <label>Nome da Rua</label>
+            <label>Bloco(A-Z) + Número do Lote + Número da Casa</label>
+        </fieldset>
+        <fieldset>
+            <legend>Evento</legend>
+            <label>Nome do Evento</label>
+            <label>Data da Reserva</label>
+            <label>Horário de Entrada</label>
+            <label>Horário de Saída</label>
+            <label>Quantidade de Convidados + Opção de Enviar Link do Formulário de Liberação Prévia</label>
+        </fieldset>
+        <div>
+            <button>Solicar Liberação do Síndico</button>
+            <p>Obs: Após o Síndico liberar, será enviado um contrato para assinar</p>
+        </div>
+    </form>
+
+    <h4>Formulário de Serviços ou Visitantes Frequentes</h4>
+    <form>
+        <fieldset>
+            <legend>Dados</legend>
+            <label>Nome Completo</label>
+            <label>Tipo de Documento(CPF, RG, CNH)</label>
+            <label>Número do Documento</label>
+            <label>obs do tipo do Serviço</label>
+            <label>Data de Início</label>
+            <label>Quantos dias? 60, 90, 30, 120, 200, após período vence o contrato, terá de refazer</label>
+        </fieldset>
+        <label>Possui Veículo?</label>
+        <fieldset>
+            <legend>Veículo</legend>
+            <label>Modelo</label>
+            <label>Cor</label>
+            <label>Tipo da Placa(Mercosul, Antiga)</label>
+            <label>Número da Placa</label>
+        </fieldset>
+        <div>
+            <button>Solicar Liberação do Síndico</button>
+            <p>Obs: Após o Síndico liberar, será enviado um contrato para assinar</p>
+        </div>
+    </form>
+
+    <h2>Usuários Papéis(Síndico, ADM, Default)</h2>
+    <div>
+        <ul>
+            <li>header: Logo - Nome do Usuário + Horário + Data - Sininho - Perfil - Sair</li>
+            <li>Perfil</li>
+            <li>Registro Visitantes, Serviços, Entregas Registrar Entrada Papéis(Síndico, ADM, Default)</li>
+            <li>Pendencias Visitantes, Serviços, Entregas em Circulação Papéis(Síndico, ADM, Default)</li>
+            <li>Consultar Visitantes, Serviços, Entregas Finalizados Papéis(Síndico, ADM, Default)</li>
+            <li>Visitantes Frequentes, Serviços, Entregas pendentes de Autorização Papéis(Síndico)</li>
+            <li>Solicitações de Liberação de Visitante dos Moradores Papéis(Síndico, ADM, Default)</li> 
+            <li>Solicitações de Liberação de Visitante Frequentes e Serviços dos Moradores Papéis(Síndico)</li>
+            <li>Solicitações de Liberação das Reservas do Salão dos Moradores Papéis(Síndico)</li>
+            <li>Relatório de Movimentações dos Moradores Papéis(Síndico, ADM, Default)</li>
+            <li>Relatório de Movimentações dos Visitantes Papéis(Síndico, ADM, Default)</li>
+            <li>Consultar Veículos Papéis(Síndico, ADM, Default)</li>
+            <li>Consultar Moradores + Endereços Papéis(Síndico, ADM, Default)</li>
+            <li>Consultar e Cadastrar Funcionários Papéis(Síndico, ADM)</li>
+            <li>Registrar Entrega/Recebimentos(Shoppe, Mercado Livre, etc....)</li>
+
+        </ul>
+    </div>
+
+    <h4>Formulário Registro de Visitantes</h4>
+    <form>
+        <fieldset>
+            <legend>Dados Pessoais</legend>
+            <label>Nome Completo</label>
+            <label>Tipo de Documento(CPF ou RG ou CNH)</label>
+            <label>Número do Documento</label>
+        </fieldset>
+        <label>Possui Veículo?</label>
+        <fieldset>
+            <legend>Carro</legend>
+            <label>Modelo</label>
+            <label>Cor</label>
+            <label>Tipo da Placa(Mercosul ou Antiga)</label>
+            <label>Número da Placa</label>
+        </fieldset>
+        <fieldset>
+            <legend>Destino</legend>
+            <p>
+                Consultas com preenchimento automático <br>
+                - Nome da Rua ou<br>
+                - Número da Casa ou<br>
+                - Nome do Morador<br>
+                cada seleção vai filtrando o próximo resultado
+                <br>
+                Prévia
+                Nome do Proprietário + Inquilínos + Parentesco <br>
+                Nome da Rua + Bloco + n° do Lote + n° da Casa
+            </p>
+            <p><b>OBS:</b> Entrega de Pizza, Visita, Pegar o Filho, Uber, Visitar o Pai e Mãe</p>
+        </fieldset>
+    </form>
+
+    <h2>Validações e Verificação</h2>
+    <ul>
+        <li>Se Proprietário Vender o Terreno?</li>
+        <li>Se a Pessoa Vender o Carro ou Compar um Novo?</li>
+        <li>Se tal ° de Parentesco parar de Morar na Casa ou Se mudar?</li>
+        <li>Se tal Funcionário não fizer mais parte do Quadro </li>
+        <li>Se Trocar o Síndico, o que fazer?</li>
+        <li>Se Morador não deixou avisado que iria vir uma visita? o que fazer? Será ligado para o Morador via telefone?</li>
+        <li>Dos Visitantes será regisntrado somente os condutores? pois atualmente sim</li>
+        <li>Se futuramente for intalado uma camera LPR para liberação dos moradores, o sistema aceitara?</li>
+        <li>Sistema será responsivo? Tablet, Celular, Desktop?</li>
+        <li>Sistema será uma aplicativo ou um Programa para Desktop e Mobile .apk? ou ficará hospedado em um dominio?</li>
+        <li>Poderá suportar vários moradores acesando ao mesmo tempo?</li>
+        <li>Pedir permisão para o app avisar que chegou notificação</li>
+        <br>
+        <li><b>Validações</b></li>
+        <li>Quero que tenha validação em todos Documentos(CPF, RG, CNH)</li>
+        <li>Nome completo de pessoas não deve conter números</li>
+        <li>Pessoas podem ter 0 ou N apelidos, pois será para identificação de entregas(Shoppe, Mercado Livre, etc) cada apelido será para um tipo de transportadora</li>
+        <li>Disparo de Alerta da Chegada das Encomendas será Pelo Sistema Será Tirado uma Foto, essa foto pode ser volátil de até 2 á 3 semanas, pode ser selecionado Rua ou Nome ou Apelido, conforme cadastrado</li>
+    </ul>
+</body>
+</html>
