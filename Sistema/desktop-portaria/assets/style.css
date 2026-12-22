@@ -18,10 +18,37 @@ body { margin: 0; background: var(--bg); color: var(--text); }
   display: flex; align-items: center; justify-content: space-between;
   gap: 1rem; padding: 0.75rem 1.25rem; background: var(--panel); border-bottom: 1px solid var(--border);
 }
+.topbar-actions { display: flex; align-items: center; gap: 0.5rem; }
 .tabs { display: flex; gap: 0.5rem; }
 .tab { background: transparent; border: 1px solid var(--border); color: var(--text); padding: 0.45rem 0.85rem; border-radius: 6px; cursor: pointer; }
 .tab.active { background: var(--accent); border-color: var(--accent); }
 .badge { background: #334155; padding: 0.2rem 0.5rem; border-radius: 999px; font-size: 0.75rem; margin-left: 0.4rem; }
+
+.notif-wrap { position: relative; }
+.notif-btn { position: relative; padding: 0.45rem 0.7rem; }
+.notif-badge {
+  position: absolute; top: -5px; right: -5px;
+  background: var(--danger); color: #fff; font-size: 0.7rem; font-weight: 700;
+  min-width: 18px; height: 18px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center; padding: 0 4px;
+}
+.notif-popover {
+  position: absolute; right: 0; top: calc(100% + 8px); width: 340px; max-height: 400px;
+  overflow-y: auto; background: var(--panel); border: 1px solid var(--border);
+  border-radius: 10px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45); z-index: 50;
+}
+.notif-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.65rem 0.85rem; border-bottom: 1px solid var(--border);
+}
+.link-btn { background: transparent; color: #93c5fd; padding: 0; font-size: 0.8rem; font-weight: 500; }
+.notif-list { list-style: none; margin: 0; padding: 0; }
+.notif-item {
+  padding: 0.65rem 0.85rem; border-bottom: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 0.25rem; cursor: pointer;
+}
+.notif-item.nao-lida { background: rgba(37, 99, 235, 0.14); }
+.notif-item small { color: var(--muted); font-size: 0.75rem; }
 
 .container { max-width: 1180px; margin: 1.25rem auto; padding: 0 1rem; }
 .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1rem; }

@@ -3,6 +3,11 @@ const API_BASE = '../backend/public';
 const telaLogin = document.getElementById('tela-login');
 const appShell = document.getElementById('app-shell');
 const toastEl = document.getElementById('toast');
+const notifPopover = document.getElementById('notif-popover');
+const notifBadge = document.getElementById('notif-badge');
+const listaNotificacoes = document.getElementById('lista-notificacoes');
+
+let notifTimer = null;
 
 function toast(msg, erro = false) {
   toastEl.textContent = msg;
@@ -28,6 +33,71 @@ async function apiJson(endpoint, options = {}) {
   return data;
 }
 
+// Notificações (sininho)
+async function carregarNotificacoes() {
+  try {
+    const res = await apiJson('notificacoes_listar.php?limite=15');
+    const dados = res.dados || { nao_lidas: 0, itens: [] };
+    const naoLidas = Number(dados.nao_lidas || 0);
+
+    notifBadge.textContent = String(naoLidas);
+    notifBadge.classList.toggle('hidden', naoLidas <= 0);
+
+    const itens = dados.itens || [];
+    listaNotificacoes.innerHTML = itens.map((n) => `
+      <li class="notif-item ${Number(n.lida) === 0 ? 'nao-lida' : ''}" data-notif-id="${n.id}">
+        <strong>${escapeHtml(n.titulo)}</strong>
+        <span>${escapeHtml(n.mensagem)}</span>
+        <small>${escapeHtml(n.criado_em)} · ${Number(n.lida) === 0 ? 'Não lida' : 'Lida'}</small>
+      </li>
+    `).join('') || '<li class="notif-item"><small>Sem notificações.</small></li>';
+  } catch (_) {
+    // Silencia erro de polling temporário
+  }
+}
+
+document.getElementById('btn-notificacoes').addEventListener('click', async () => {
+  notifPopover.classList.toggle('hidden');
+  if (!notifPopover.classList.contains('hidden')) {
+    await carregarNotificacoes();
+  }
+});
+
+listaNotificacoes.addEventListener('click', async (e) => {
+  const item = e.target.closest('[data-notif-id]');
+  if (!item) return;
+  const id = Number(item.dataset.notifId);
+  try {
+    await apiJson('notificacoes_marcar_lida.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ notificacao_id: id })
+    });
+    await carregarNotificacoes();
+  } catch (err) {
+    toast(err.message, true);
+  }
+});
+
+document.getElementById('btn-marcar-todas').addEventListener('click', async () => {
+  try {
+    await apiJson('notificacoes_marcar_lida.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({})
+    });
+    await carregarNotificacoes();
+  } catch (err) {
+    toast(err.message, true);
+  }
+});
+
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.notif-wrap')) {
+    notifPopover.classList.add('hidden');
+  }
+});
+
 // Login
 document.getElementById('form-login').addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -49,6 +119,10 @@ document.getElementById('form-login').addEventListener('submit', async (e) => {
     telaLogin.classList.add('hidden');
     appShell.classList.remove('hidden');
     await carregarAtivas();
+    await carregarNotificacoes();
+
+    if (notifTimer) clearInterval(notifTimer);
+    notifTimer = setInterval(carregarNotificacoes, 30000);
   } catch (err) {
     erroEl.textContent = err.message;
   }
@@ -56,6 +130,8 @@ document.getElementById('form-login').addEventListener('submit', async (e) => {
 
 // Logout
 document.getElementById('btn-sair').addEventListener('click', async () => {
+  if (notifTimer) clearInterval(notifTimer);
+  notifPopover.classList.add('hidden');
   await apiJson('logout.php', { method: 'POST' }).catch(() => {});
   appShell.classList.add('hidden');
   telaLogin.classList.remove('hidden');
@@ -183,6 +259,7 @@ document.getElementById('form-encomenda').addEventListener('submit', async (e) =
     });
     e.target.reset();
     toast(`Encomenda registrada (notificados: ${res.dados?.notificados ?? 0}).`);
+    await carregarNotificacoes();
   } catch (err) {
     toast(err.message, true);
   }

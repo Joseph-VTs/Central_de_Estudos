@@ -33,7 +33,21 @@
         <button type="button" data-tab="moradores" class="tab">Moradores</button>
         <button type="button" data-tab="encomendas" class="tab">Encomendas</button>
       </nav>
-      <button type="button" id="btn-sair" class="secundario">Sair</button>
+      <div class="topbar-actions">
+        <div class="notif-wrap">
+          <button type="button" id="btn-notificacoes" class="secundario notif-btn" aria-label="Notificações">
+            🔔 <span id="notif-badge" class="notif-badge hidden">0</span>
+          </button>
+          <div id="notif-popover" class="notif-popover hidden">
+            <div class="notif-head">
+              <strong>Notificações</strong>
+              <button type="button" id="btn-marcar-todas" class="link-btn">Marcar todas</button>
+            </div>
+            <ul id="lista-notificacoes" class="notif-list"></ul>
+          </div>
+        </div>
+        <button type="button" id="btn-sair" class="secundario">Sair</button>
+      </div>
     </header>
 
     <main class="container">
