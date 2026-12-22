@@ -24,6 +24,9 @@ Sistema/
     │   ├── contratos_upload.php
     │   ├── contratos_decidir.php
     │   ├── encomendas_registrar.php
+    │   ├── reservas_listar.php
+    │   ├── reservas_solicitar.php
+    │   ├── reservas_decidir.php
     │   ├── moradores_cadastrar.php
     │   ├── moradores.php
     │   ├── movimentacoes_ativas.php
@@ -42,13 +45,14 @@ Sistema/
     │   │   └── Conexao.php
     │   │
     │   ├── Service/
-    │   │   ├── ContratoConsultaService.php
-    │   │   ├── AuthService.php
     │   │   ├── NotificacaoService.php
-    │   │   ├── EncomendaService.php
+    │   │   ├── AuthService.php
+    │   │   ├── ContratoConsultaService.php
     │   │   ├── ContratoService.php
-    │   │   ├── MoradorService.php
     │   │   ├── ContratoValidacaoService.php
+    │   │   ├── ReservaSalaoService.php
+    │   │   ├── EncomendaService.php
+    │   │   ├── MoradorService.php
     │   │   └── MovimentacaoService.php
     │   │
     │   ├── Validation/

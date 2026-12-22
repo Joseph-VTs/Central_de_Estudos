@@ -32,6 +32,7 @@
         <button type="button" data-tab="movimentacoes" class="tab active">Movimentações</button>
         <button type="button" data-tab="moradores" class="tab">Moradores</button>
         <button type="button" data-tab="encomendas" class="tab">Encomendas</button>
+        <button type="button" data-tab="contratos" class="tab">Contratos</button>
       </nav>
       <div class="topbar-actions">
         <div class="notif-wrap">
@@ -198,6 +199,89 @@
           </label>
           <button type="submit">Registrar e Notificar</button>
         </form>
+      </section>
+
+      <!-- ABA CONTRATOS -->
+      <section id="tab-contratos" class="panel hidden">
+        <div class="grid-2">
+          <form id="form-upload-contrato" class="card" enctype="multipart/form-data">
+            <h2>Anexar Contrato Assinado</h2>
+            <label>ID do Contrato
+              <input type="number" name="contrato_id" min="1" required />
+            </label>
+            <label>Arquivo (PDF, PNG ou JPEG)
+              <input type="file" name="contrato" accept="application/pdf,image/png,image/jpeg" required />
+            </label>
+            <button type="submit">Enviar Anexo (SHA-256)</button>
+          </form>
+
+          <form id="form-decisao-contrato" class="card">
+            <h2>Validar / Rejeitar Contrato</h2>
+            <div class="row">
+              <label>ID do Contrato
+                <input type="number" name="contrato_id" id="decisao-contrato-id" min="1" required />
+              </label>
+              <label>Decisão
+                <select name="decisao" id="decisao-status">
+                  <option value="VALIDADO">VALIDADO</option>
+                  <option value="REJEITADO">REJEITADO</option>
+                </select>
+              </label>
+            </div>
+            <div class="row">
+              <label>Data Início
+                <input type="date" name="data_inicio" id="decisao-data-inicio" />
+              </label>
+              <label>Vigência (dias)
+                <select name="duracao_dias" id="decisao-duracao">
+                  <option value="">Sem prazo fixo</option>
+                  <option value="30">30 dias</option>
+                  <option value="60">60 dias</option>
+                  <option value="90">90 dias</option>
+                  <option value="120">120 dias</option>
+                  <option value="200">200 dias</option>
+                </select>
+              </label>
+            </div>
+            <label>Motivo / Observação
+              <input type="text" name="motivo" id="decisao-motivo" placeholder="Opcional" />
+            </label>
+            <button type="submit">Confirmar Decisão</button>
+          </form>
+        </div>
+
+        <div class="card mt">
+          <div class="card-head">
+            <h2>Contratos do Condomínio</h2>
+            <div class="toolbar">
+              <select id="filtro-status-contrato">
+                <option value="TODOS">Todos os status</option>
+                <option value="EM_ANALISE">EM_ANALISE</option>
+                <option value="PENDENTE_ASSINATURA">PENDENTE_ASSINATURA</option>
+                <option value="VALIDADO">VALIDADO</option>
+                <option value="REJEITADO">REJEITADO</option>
+                <option value="VENCIDO">VENCIDO</option>
+                <option value="CANCELADO">CANCELADO</option>
+              </select>
+              <button type="button" id="btn-atualizar-contratos" class="secundario">Atualizar</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Tipo</th>
+                  <th>Status</th>
+                  <th>Vigência</th>
+                  <th>Último Anexo / SHA-256</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-contratos"></tbody>
+            </table>
+          </div>
+        </div>
       </section>
     </main>
 

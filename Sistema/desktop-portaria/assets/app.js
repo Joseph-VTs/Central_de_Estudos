@@ -139,11 +139,16 @@ document.getElementById('btn-sair').addEventListener('click', async () => {
 
 // Abas
 document.querySelectorAll('.tab').forEach((btn) => {
-  btn.addEventListener('click', () => {
+  btn.addEventListener('click', async () => {
     document.querySelectorAll('.tab').forEach((b) => b.classList.remove('active'));
     document.querySelectorAll('.panel').forEach((p) => p.classList.add('hidden'));
     btn.classList.add('active');
-    document.getElementById(`tab-${btn.dataset.tab}`).classList.remove('hidden');
+    const tab = btn.dataset.tab;
+    document.getElementById(`tab-${tab}`).classList.remove('hidden');
+
+    if (tab === 'contratos') {
+      await carregarContratos();
+    }
   });
 });
 
@@ -260,6 +265,119 @@ document.getElementById('form-encomenda').addEventListener('submit', async (e) =
     e.target.reset();
     toast(`Encomenda registrada (notificados: ${res.dados?.notificados ?? 0}).`);
     await carregarNotificacoes();
+  } catch (err) {
+    toast(err.message, true);
+  }
+});
+
+// Contratos
+async function carregarContratos() {
+  const tbody = document.getElementById('tbody-contratos');
+  const status = document.getElementById('filtro-status-contrato').value;
+  try {
+    const res = await apiJson(`contratos_listar.php?status=${encodeURIComponent(status)}`);
+    const rows = res.dados || [];
+    tbody.innerHTML = rows.map((c) => {
+      const vigencia = (c.data_inicio || c.data_fim)
+        ? `${escapeHtml(c.data_inicio || '-')} até ${escapeHtml(c.data_fim || '-')}`
+        : '-';
+      const anexoInfo = c.ultimo_anexo_nome
+        ? `<div>${escapeHtml(c.ultimo_anexo_nome)}</div><code class="hash">${escapeHtml(c.ultimo_anexo_sha256 || '')}</code>`
+        : '<span class="muted">Sem anexo</span>';
+      return `
+        <tr>
+          <td>#${escapeHtml(c.id)}</td>
+          <td>${escapeHtml(c.tipo)}</td>
+          <td><strong>${escapeHtml(c.status)}</strong></td>
+          <td>${vigencia}</td>
+          <td>${anexoInfo}</td>
+          <td class="acoes-cell">
+            <button type="button" class="secundario" data-selecionar-contrato="${c.id}">Selecionar</button>
+            <button type="button" class="aprovar" data-decidir-contrato="${c.id}" data-decisao="VALIDADO">Validar</button>
+            <button type="button" class="rejeitar" data-decidir-contrato="${c.id}" data-decisao="REJEITADO">Rejeitar</button>
+          </td>
+        </tr>
+      `;
+    }).join('') || '<tr><td colspan="6">Nenhum contrato encontrado.</td></tr>';
+  } catch (err) {
+    toast(err.message, true);
+  }
+}
+
+document.getElementById('btn-atualizar-contratos').addEventListener('click', carregarContratos);
+document.getElementById('filtro-status-contrato').addEventListener('change', carregarContratos);
+
+document.getElementById('form-upload-contrato').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  try {
+    const res = await apiJson('contratos_upload.php', {
+      method: 'POST',
+      body: fd
+    });
+    e.target.reset();
+    toast(`Anexo salvo (SHA-256: ${String(res.dados?.sha256 || '').slice(0, 12)}...).`);
+    await carregarContratos();
+  } catch (err) {
+    toast(err.message, true);
+  }
+});
+
+document.getElementById('form-decisao-contrato').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const form = new FormData(e.target);
+  const duracaoRaw = String(form.get('duracao_dias') || '').trim();
+  const payload = {
+    contrato_id: Number(form.get('contrato_id')),
+    decisao: String(form.get('decisao')),
+    data_inicio: String(form.get('data_inicio') || '').trim() || null,
+    duracao_dias: duracaoRaw !== '' ? Number(duracaoRaw) : null,
+    motivo: String(form.get('motivo') || '').trim() || null
+  };
+
+  try {
+    await apiJson('contratos_decidir.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    toast('Decisão do contrato registrada.');
+    await carregarContratos();
+  } catch (err) {
+    toast(err.message, true);
+  }
+});
+
+document.getElementById('tbody-contratos').addEventListener('click', async (e) => {
+  const selId = e.target.dataset.selecionarContrato;
+  if (selId) {
+    document.getElementById('decisao-contrato-id').value = selId;
+    toast(`Contrato #${selId} carregado no formulário.`);
+    return;
+  }
+
+  const decId = e.target.dataset.decidirContrato;
+  const decisao = e.target.dataset.decisao;
+  if (!decId || !decisao) return;
+
+  const duracaoSelect = document.getElementById('decisao-duracao').value;
+  const dataInicio = document.getElementById('decisao-data-inicio').value || null;
+  const motivo = document.getElementById('decisao-motivo').value || null;
+
+  try {
+    await apiJson('contratos_decidir.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contrato_id: Number(decId),
+        decisao,
+        data_inicio: decisao === 'VALIDADO' ? dataInicio : null,
+        duracao_dias: decisao === 'VALIDADO' && duracaoSelect !== '' ? Number(duracaoSelect) : null,
+        motivo
+      })
+    });
+    toast(`Contrato #${decId} marcado como ${decisao}.`);
+    await carregarContratos();
   } catch (err) {
     toast(err.message, true);
   }
