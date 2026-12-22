@@ -20,10 +20,15 @@ Sistema/
     │   ├── logout.php
     │   ├── notificacoes_listar.php
     │   ├── notificacoes_marcar_lida.php
+    │   ├── autorizacoes_listar.php
+    │   ├── autorizacoes_solicitar.php
+    │   ├── autorizacoes_decidir.php
     │   ├── contratos_listar.php
     │   ├── contratos_upload.php
     │   ├── contratos_decidir.php
     │   ├── encomendas_registrar.php
+    │   ├── encomendas_listar.php
+    │   ├── encomendas_retirar.php
     │   ├── reservas_listar.php
     │   ├── reservas_solicitar.php
     │   ├── reservas_decidir.php
@@ -47,10 +52,12 @@ Sistema/
     │   ├── Service/
     │   │   ├── NotificacaoService.php
     │   │   ├── AuthService.php
+    │   │   ├── AutorizacaoFrequenteService.php
     │   │   ├── ContratoConsultaService.php
     │   │   ├── ContratoService.php
     │   │   ├── ContratoValidacaoService.php
     │   │   ├── ReservaSalaoService.php
+    │   │   ├── EncomendaRetiradaService.php
     │   │   ├── EncomendaService.php
     │   │   ├── MoradorService.php
     │   │   └── MovimentacaoService.php
