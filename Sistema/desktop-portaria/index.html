@@ -34,6 +34,7 @@
         <button type="button" data-tab="encomendas" class="tab">Encomendas</button>
         <button type="button" data-tab="contratos" class="tab">Contratos</button>
         <button type="button" data-tab="reservas" class="tab">Reservas</button>
+        <button type="button" data-tab="autorizacoes" class="tab">Autorizações</button>
       </nav>
       <div class="topbar-actions">
         <div class="notif-wrap">
@@ -187,19 +188,50 @@
 
       <!-- ABA ENCOMENDAS -->
       <section id="tab-encomendas" class="panel hidden">
-        <form id="form-encomenda" class="card auth-card" enctype="multipart/form-data">
-          <h2>Registrar Encomenda</h2>
-          <label>ID Terreno <input type="number" name="terreno_id" min="1" required /></label>
-          <label>Transportadora <input type="text" name="transportadora" placeholder="Shopee" /></label>
-          <label>Apelido <input type="text" name="apelido_utilizado" placeholder="Cadu Silva" /></label>
-          <label>Retenção da foto (dias)
-            <input type="number" name="dias_retencao_foto" min="14" max="21" value="21" />
-          </label>
-          <label>Foto (PNG/JPEG)
-            <input type="file" name="foto" accept="image/png,image/jpeg" />
-          </label>
-          <button type="submit">Registrar e Notificar</button>
-        </form>
+        <div class="grid-2">
+          <form id="form-encomenda" class="card" enctype="multipart/form-data">
+            <h2>Registrar Encomenda</h2>
+            <label>ID Terreno <input type="number" name="terreno_id" min="1" required /></label>
+            <label>Transportadora <input type="text" name="transportadora" placeholder="Shopee" /></label>
+            <label>Apelido <input type="text" name="apelido_utilizado" placeholder="Cadu Silva" /></label>
+            <label>Retenção da foto (dias)
+              <input type="number" name="dias_retencao_foto" min="14" max="21" value="21" />
+            </label>
+            <label>Foto (PNG/JPEG)
+              <input type="file" name="foto" accept="image/png,image/jpeg" />
+            </label>
+            <button type="submit">Registrar e Notificar</button>
+          </form>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Encomendas</h2>
+              <div class="toolbar">
+                <select id="filtro-status-encomenda">
+                  <option value="AGUARDANDO_RETIRADA">AGUARDANDO_RETIRADA</option>
+                  <option value="ENTREGUE">ENTREGUE</option>
+                  <option value="TODOS">TODOS</option>
+                </select>
+                <button type="button" id="btn-atualizar-encomendas" class="secundario">Atualizar</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Terreno</th>
+                    <th>Detalhes</th>
+                    <th>Expira Foto</th>
+                    <th>Status</th>
+                    <th>Retirada</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-encomendas"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- ABA CONTRATOS -->
@@ -349,6 +381,94 @@
                 </tr>
               </thead>
               <tbody id="tbody-reservas"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA AUTORIZAÇÕES FREQUENTES -->
+      <section id="tab-autorizacoes" class="panel hidden">
+        <div class="grid-2">
+          <form id="form-solicitar-autorizacao" class="card">
+            <h2>Solicitar Autorização Frequente</h2>
+            <div class="row">
+              <label>ID Terreno
+                <input type="number" name="terreno_id" min="1" required />
+              </label>
+              <label>Duração
+                <select name="duracao_dias">
+                  <option value="30">30 dias</option>
+                  <option value="60">60 dias</option>
+                  <option value="90">90 dias</option>
+                  <option value="120">120 dias</option>
+                  <option value="200">200 dias</option>
+                </select>
+              </label>
+            </div>
+            <label>Nome do prestador / visitante
+              <input type="text" name="nome_completo" required />
+            </label>
+            <div class="row">
+              <label>Documento
+                <select name="tipo_documento">
+                  <option value="CPF">CPF</option>
+                  <option value="CNH">CNH</option>
+                  <option value="RG">RG</option>
+                </select>
+              </label>
+              <label>Número
+                <input type="text" name="numero_documento" required />
+              </label>
+            </div>
+            <div class="row">
+              <label>Tipo de serviço
+                <input type="text" name="tipo_servico" placeholder="Jardinagem, Piscina" required />
+              </label>
+              <label>Placa (opcional)
+                <input type="text" name="placa" placeholder="ABC1D23" />
+              </label>
+            </div>
+            <button type="submit">Solicitar Autorização</button>
+          </form>
+
+          <div class="card">
+            <h2>Vigência e Contrato</h2>
+            <p class="muted">
+              Autorizações frequentes cobrem prazos de <strong>30, 60, 90, 120 ou 200 dias</strong>.
+              Ao <strong>Aprovar</strong>, o sistema gera automaticamente um contrato em <code>PENDENTE_ASSINATURA</code> para validação posterior.
+            </p>
+          </div>
+        </div>
+
+        <div class="card mt">
+          <div class="card-head">
+            <h2>Autorizações Frequentes</h2>
+            <div class="toolbar">
+              <select id="filtro-status-autorizacao">
+                <option value="TODOS">Todos os status</option>
+                <option value="PENDENTE">PENDENTE</option>
+                <option value="APROVADA">APROVADA</option>
+                <option value="REPROVADA">REPROVADA</option>
+                <option value="VENCIDA">VENCIDA</option>
+                <option value="CANCELADA">CANCELADA</option>
+              </select>
+              <button type="button" id="btn-atualizar-autorizacoes" class="secundario">Atualizar</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Pessoa</th>
+                  <th>Serviço</th>
+                  <th>Vigência</th>
+                  <th>Status</th>
+                  <th>Contrato</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-autorizacoes"></tbody>
             </table>
           </div>
         </div>
