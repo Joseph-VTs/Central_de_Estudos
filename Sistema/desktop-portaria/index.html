@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portaria — Sistema Condominial</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <section id="tela-login" class="card auth-card">
+    <h1>Portaria do Condomínio</h1>
+    <p class="muted">Entre com sua conta de Síndico, ADM ou Porteiro.</p>
+    <form id="form-login">
+      <label>Login (e-mail)
+        <input type="text" name="login" required placeholder="joao.port@araucarias.local" />
+      </label>
+      <label>Senha
+        <input type="password" name="senha" required placeholder="••••••••" />
+      </label>
+      <button type="submit">Entrar</button>
+    </form>
+    <p id="login-erro" class="erro"></p>
+  </section>
+
+  <div id="app-shell" class="hidden">
+    <header class="topbar">
+      <div>
+        <strong id="usuario-nome">Usuário</strong>
+        <span id="usuario-perfil" class="badge">PERFIL</span>
+      </div>
+      <nav class="tabs">
+        <button type="button" data-tab="movimentacoes" class="tab active">Movimentações</button>
+        <button type="button" data-tab="moradores" class="tab">Moradores</button>
+        <button type="button" data-tab="encomendas" class="tab">Encomendas</button>
+      </nav>
+      <button type="button" id="btn-sair" class="secundario">Sair</button>
+    </header>
+
+    <main class="container">
+      <!-- ABA MOVIMENTAÇÕES -->
+      <section id="tab-movimentacoes" class="panel">
+        <div class="grid-2">
+          <form id="form-entrada" class="card">
+            <h2>Registrar Entrada</h2>
+            <label>Nome completo
+              <input type="text" name="nome_completo" required />
+            </label>
+            <div class="row">
+              <label>Documento
+                <select name="tipo_documento">
+                  <option value="CPF">CPF</option>
+                  <option value="CNH">CNH</option>
+                  <option value="RG">RG</option>
+                </select>
+              </label>
+              <label>Número
+                <input type="text" name="numero_documento" required />
+              </label>
+            </div>
+            <div class="row">
+              <label>Categoria
+                <select name="categoria">
+                  <option value="VISITANTE">VISITANTE</option>
+                  <option value="SERVICO">SERVICO</option>
+                  <option value="ENTREGA">ENTREGA</option>
+                  <option value="MORADOR">MORADOR</option>
+                </select>
+              </label>
+              <label>ID Terreno Destino
+                <input type="number" name="terreno_destino_id" min="1" placeholder="1" />
+              </label>
+            </div>
+            <div class="row">
+              <label>Placa (opcional)
+                <input type="text" name="placa" placeholder="ABC1D23" />
+              </label>
+              <label>Modelo
+                <input type="text" name="modelo_veiculo" />
+              </label>
+            </div>
+            <label>Observação
+              <input type="text" name="observacao" placeholder="Ex.: Uber, Entrega de pizza" />
+            </label>
+            <button type="submit">Registrar Entrada</button>
+          </form>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Em Circulação</h2>
+              <button type="button" id="btn-atualizar-ativas" class="secundario">Atualizar</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Pessoa</th>
+                    <th>Categoria</th>
+                    <th>Destino</th>
+                    <th>Placa</th>
+                    <th>Entrada</th>
+                    <th>Ação</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-ativas"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA MORADORES -->
+      <section id="tab-moradores" class="panel hidden">
+        <div class="grid-2">
+          <form id="form-busca-morador" class="card">
+            <h2>Buscar Morador</h2>
+            <label>Nome <input type="text" name="nome" /></label>
+            <label>Rua <input type="text" name="rua" /></label>
+            <div class="row">
+              <label>Bloco-Lote <input type="text" name="bloco_lote" placeholder="A-1" /></label>
+              <label>Casa <input type="text" name="casa" placeholder="10" /></label>
+            </div>
+            <label>Placa <input type="text" name="placa" placeholder="ABC1D23" /></label>
+            <button type="submit">Buscar</button>
+          </form>
+
+          <form id="form-cad-morador" class="card">
+            <h2>Cadastrar Morador / Vínculo</h2>
+            <label>Nome completo <input type="text" name="nome_completo" required /></label>
+            <div class="row">
+              <label>Tipo Doc
+                <select name="tipo_documento">
+                  <option value="CPF">CPF</option>
+                  <option value="CNH">CNH</option>
+                  <option value="RG">RG</option>
+                </select>
+              </label>
+              <label>Número <input type="text" name="numero_documento" required /></label>
+            </div>
+            <div class="row">
+              <label>ID Terreno <input type="number" name="terreno_id" min="1" required /></label>
+              <label>Vínculo
+                <select name="tipo_vinculo">
+                  <option value="PROPRIETARIO">PROPRIETARIO</option>
+                  <option value="INQUILINO">INQUILINO</option>
+                  <option value="PARENTESCO">PARENTESCO</option>
+                </select>
+              </label>
+            </div>
+            <button type="submit">Salvar Morador</button>
+          </form>
+        </div>
+
+        <div class="card mt">
+          <h2>Resultados</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nome</th>
+                  <th>Vínculo</th>
+                  <th>Endereço</th>
+                  <th>Veículos</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-moradores"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA ENCOMENDAS -->
+      <section id="tab-encomendas" class="panel hidden">
+        <form id="form-encomenda" class="card auth-card" enctype="multipart/form-data">
+          <h2>Registrar Encomenda</h2>
+          <label>ID Terreno <input type="number" name="terreno_id" min="1" required /></label>
+          <label>Transportadora <input type="text" name="transportadora" placeholder="Shopee" /></label>
+          <label>Apelido <input type="text" name="apelido_utilizado" placeholder="Cadu Silva" /></label>
+          <label>Retenção da foto (dias)
+            <input type="number" name="dias_retencao_foto" min="14" max="21" value="21" />
+          </label>
+          <label>Foto (PNG/JPEG)
+            <input type="file" name="foto" accept="image/png,image/jpeg" />
+          </label>
+          <button type="submit">Registrar e Notificar</button>
+        </form>
+      </section>
+    </main>
+
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

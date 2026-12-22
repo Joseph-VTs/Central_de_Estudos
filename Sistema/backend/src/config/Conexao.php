@@ -18,8 +18,14 @@ final class Conexao
     {
         if (self::$instancia === null) {
             if (!self::$envCarregado) {
-                $raizProjeto = dirname(__DIR__, 2);
-                EnvLoader::carregar($raizProjeto . DIRECTORY_SEPARATOR . '.env');
+                $raizProjeto = dirname(__DIR__, 3);
+                $envPath = $raizProjeto . DIRECTORY_SEPARATOR . '.env';
+
+                if (!is_file($envPath)) {
+                    $envPath = dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . '.env';
+                }
+
+                EnvLoader::carregar($envPath);
                 self::$envCarregado = true;
             }
 

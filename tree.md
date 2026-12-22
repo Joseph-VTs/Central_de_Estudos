@@ -3,18 +3,29 @@ Sistema/
 ├── .gitignore
 ├── app-morador/          # App Android do morador
 ├── desktop-portaria/     # Sistema da portaria (desktop/web)
+│   ├── assets/
+│   │   ├── style.css
+│   │   └── app.js
+│   │
+│   └── index.html
+│
 └── backend/
+    ├── .env
     ├── database/
     │   ├── schema.sql
     │   └── seed.sql
     │
     ├── public/
     │   ├── login.php
+    │   ├── notificacoes_listar.php
+    │   ├── notificacoes_marcar_lida.php
     │   ├── contratos_upload.php
     │   ├── contratos_decidir.php
     │   ├── encomendas_registrar.php
     │   ├── moradores_cadastrar.php
     │   ├── moradores.php
+    │   ├── logout.php
+    │   ├── movimentacoes_ativas.php
     │   ├── movimentacoes_saida.php
     │   └── movimentacoes_entrada.php
     │
@@ -31,6 +42,7 @@ Sistema/
     │   │
     │   ├── Service/
     │   │   ├── AuthService.php
+    │   │   ├── NotificacaoService.php
     │   │   ├── EncomendaService.php
     │   │   ├── ContratoService.php
     │   │   ├── MoradorService.php
