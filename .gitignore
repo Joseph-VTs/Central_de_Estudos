@@ -1,0 +1,23 @@
+# Segredos e ambiente local
+.env
+*.local
+
+# Dependências e builds
+vendor/
+node_modules/
+build/
+dist/
+*.apk
+*.aab
+
+# Uploads, contratos e fotos voláteis de encomendas
+backend/storage/*
+!backend/storage/.gitkeep
+
+# Logs e arquivos temporários do sistema/IDE
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
