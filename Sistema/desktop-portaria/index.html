@@ -33,6 +33,7 @@
         <button type="button" data-tab="moradores" class="tab">Moradores</button>
         <button type="button" data-tab="encomendas" class="tab">Encomendas</button>
         <button type="button" data-tab="contratos" class="tab">Contratos</button>
+        <button type="button" data-tab="reservas" class="tab">Reservas</button>
       </nav>
       <div class="topbar-actions">
         <div class="notif-wrap">
@@ -279,6 +280,75 @@
                 </tr>
               </thead>
               <tbody id="tbody-contratos"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA RESERVAS DO SALÃO -->
+      <section id="tab-reservas" class="panel hidden">
+        <div class="grid-2">
+          <form id="form-solicitar-reserva" class="card">
+            <h2>Solicitar Reserva do Salão</h2>
+            <div class="row">
+              <label>ID Terreno
+                <input type="number" name="terreno_id" min="1" required />
+              </label>
+              <label>Data da Reserva
+                <input type="date" name="data_reserva" required />
+              </label>
+            </div>
+            <div class="row">
+              <label>Hora Início
+                <input type="time" name="hora_inicio" value="18:00" required />
+              </label>
+              <label>Hora Fim
+                <input type="time" name="hora_fim" value="23:00" required />
+              </label>
+            </div>
+            <label>Observação
+              <input type="text" name="observacao" placeholder="Ex.: Confraternização" />
+            </label>
+            <button type="submit">Solicitar Reserva</button>
+          </form>
+
+          <div class="card">
+            <h2>Regras do Fluxo</h2>
+            <p class="muted">
+              Reservas em conflito de horário com status <strong>PENDENTE</strong> ou <strong>APROVADA</strong> são bloqueadas.
+              Ao <strong>Aprovar</strong> (Síndico/DEV), o sistema gera automaticamente um contrato em <code>PENDENTE_ASSINATURA</code> e notifica o solicitante.
+            </p>
+          </div>
+        </div>
+
+        <div class="card mt">
+          <div class="card-head">
+            <h2>Reservas do Salão</h2>
+            <div class="toolbar">
+              <select id="filtro-status-reserva">
+                <option value="TODOS">Todos os status</option>
+                <option value="PENDENTE">PENDENTE</option>
+                <option value="APROVADA">APROVADA</option>
+                <option value="REPROVADA">REPROVADA</option>
+                <option value="CANCELADA">CANCELADA</option>
+              </select>
+              <button type="button" id="btn-atualizar-reservas" class="secundario">Atualizar</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Data / Horário</th>
+                  <th>Terreno</th>
+                  <th>Solicitante</th>
+                  <th>Status</th>
+                  <th>Contrato</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-reservas"></tbody>
             </table>
           </div>
         </div>

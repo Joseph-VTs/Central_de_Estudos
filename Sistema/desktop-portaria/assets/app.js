@@ -148,6 +148,8 @@ document.querySelectorAll('.tab').forEach((btn) => {
 
     if (tab === 'contratos') {
       await carregarContratos();
+    } else if (tab === 'reservas') {
+      await carregarReservas();
     }
   });
 });
@@ -378,6 +380,81 @@ document.getElementById('tbody-contratos').addEventListener('click', async (e) =
     });
     toast(`Contrato #${decId} marcado como ${decisao}.`);
     await carregarContratos();
+  } catch (err) {
+    toast(err.message, true);
+  }
+});
+
+// Reservas do salão
+async function carregarReservas() {
+  const tbody = document.getElementById('tbody-reservas');
+  const status = document.getElementById('filtro-status-reserva').value;
+  try {
+    const res = await apiJson(`reservas_listar.php?status=${encodeURIComponent(status)}`);
+    const rows = res.dados || [];
+    tbody.innerHTML = rows.map((r) => {
+      const terreno = r.rua
+        ? `${escapeHtml(r.rua)} (${escapeHtml(r.bloco)}-${escapeHtml(r.numero_lote)}${r.numero_casa ? ', casa ' + escapeHtml(r.numero_casa) : ''})`
+        : `#${escapeHtml(r.terreno_id)}`;
+      const horario = `${escapeHtml(r.data_reserva)} · ${escapeHtml(String(r.hora_inicio).slice(0, 5))}–${escapeHtml(String(r.hora_fim).slice(0, 5))}`;
+      const contrato = r.contrato_id ? `#${escapeHtml(r.contrato_id)} (${escapeHtml(r.contrato_status || '')})` : '-';
+      const acoes = r.status === 'PENDENTE'
+        ? `
+          <button type="button" class="aprovar" data-decidir-reserva="${r.id}" data-decisao="APROVADA">Aprovar</button>
+          <button type="button" class="rejeitar" data-decidir-reserva="${r.id}" data-decisao="REPROVADA">Reprovar</button>
+        `
+        : '<span class="muted">-</span>';
+      return `
+        <tr>
+          <td>#${escapeHtml(r.id)}</td>
+          <td>${horario}</td>
+          <td>${terreno}</td>
+          <td>${escapeHtml(r.solicitante_nome || '-')}</td>
+          <td><strong>${escapeHtml(r.status)}</strong></td>
+          <td>${contrato}</td>
+          <td class="acoes-cell">${acoes}</td>
+        </tr>
+      `;
+    }).join('') || '<tr><td colspan="7">Nenhuma reserva encontrada.</td></tr>';
+  } catch (err) {
+    toast(err.message, true);
+  }
+}
+
+document.getElementById('btn-atualizar-reservas').addEventListener('click', carregarReservas);
+document.getElementById('filtro-status-reserva').addEventListener('change', carregarReservas);
+
+document.getElementById('form-solicitar-reserva').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const payload = Object.fromEntries(new FormData(e.target).entries());
+  try {
+    const res = await apiJson('reservas_solicitar.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    e.target.reset();
+    toast(`Reserva #${res.dados?.reserva_id ?? ''} solicitada.`);
+    await carregarReservas();
+  } catch (err) {
+    toast(err.message, true);
+  }
+});
+
+document.getElementById('tbody-reservas').addEventListener('click', async (e) => {
+  const id = e.target.dataset.decidirReserva;
+  const decisao = e.target.dataset.decisao;
+  if (!id || !decisao) return;
+
+  try {
+    const res = await apiJson('reservas_decidir.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ reserva_id: Number(id), decisao })
+    });
+    const extra = res.dados?.contrato_id ? ` · Contrato #${res.dados.contrato_id} gerado` : '';
+    toast(`Reserva #${id} ${decisao.toLowerCase()}${extra}.`);
+    await carregarReservas();
   } catch (err) {
     toast(err.message, true);
   }
