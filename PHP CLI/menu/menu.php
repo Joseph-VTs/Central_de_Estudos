@@ -1,48 +1,32 @@
 <?php
+require_once ("Pessoa.php");
 
-$pessoas = [];
+$arrayDePessoas = [];
 
 while(true){
-    echo "Menu";
-    echo "\n1 - Nome e Idade";
-    echo "\n2 - Opção";
-    echo "\n0 - Sair";
-    echo "\n";
+    echo "Menu de Acesso\n";
+    echo "1 - Cadastro\n";
+    echo "2 - Listar\n";
+    echo "0 - Sair\n";
 
-    $opt = readline("Opção: ");
+    $opt = readline("Selecionu uma opção: ");
 
     switch($opt){
         case "0":
-            echo "Saindo...";
+            echo "Saindo...\n";
             break 2;
         case "1":
-            $pessoas[] = NomeIdade();
-            print_r($pessoas);
+            $novaPessoa = new Pessoa();
+            if($novaPessoa->Criar()){
+                $arrayDePessoas[] = $novaPessoa;
+                echo "Cadastrado com Sucesso.\n";
+            }
             break;
-        case "2":
-            ListarPessoas($pessoas);
+        case 2:
+            Pessoa::Listar($arrayDePessoas);
             break;
         default:
-            echo "Erro na Opção \n";
-            continue;
-    }
-}
-
-function NomeIdade(){
-    echo "Nome + Idade\n";
-    $nome = readline("Digite seu Nome: ");
-    $idade = readline("Digite sua Idade: ");
-    echo "\nCadastrado com Sucesso";
-
-    return [
-        'nome' => $nome,
-        'idade' => $idade
-    ];
-}
-
-function ListarPessoas(array $pessoas): void{
-    echo "Lista de Pessoas\n";
-    foreach($pessoas as $indice => $pessoa){
-        echo "| " . ($indice + 1) . " - Nome: {$pessoa['nome']} | Idade: {$pessoa['idade']} |\n";
+            echo "Opção Inválida\n";
+            break;
     }
 }
